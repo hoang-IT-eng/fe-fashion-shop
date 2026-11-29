@@ -124,8 +124,8 @@ export default function AdminDashboardPage() {
             >
               <defs>
                 <linearGradient id="enigmaGmvFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#efe9df" stopOpacity="0.36" />
-                  <stop offset="100%" stopColor="#efe9df" stopOpacity="0.0" />
+                  <stop offset="0%" stopColor="var(--n-bone)" stopOpacity="0.32" />
+                  <stop offset="100%" stopColor="var(--n-bone)" stopOpacity="0.0" />
                 </linearGradient>
               </defs>
 
@@ -136,14 +136,14 @@ export default function AdminDashboardPage() {
                   x2={chartW - padX}
                   y1={chartH - padY - r * (chartH - padY * 2)}
                   y2={chartH - padY - r * (chartH - padY * 2)}
-                  stroke="#efe9df"
-                  strokeOpacity="0.07"
+                  stroke="var(--n-bone)"
+                  strokeOpacity="0.1"
                   strokeDasharray="3 4"
                 />
               ))}
 
               <path d={areaPath} fill="url(#enigmaGmvFill)" />
-              <path d={linePath} fill="none" stroke="#efe9df" strokeWidth="2.2" />
+              <path d={linePath} fill="none" stroke="var(--n-bone)" strokeWidth="2.2" />
 
               {points.map((p, idx) => (
                 <g
@@ -156,15 +156,15 @@ export default function AdminDashboardPage() {
                     cx={p.x}
                     cy={p.y}
                     r={hoverIdx === idx ? 5.5 : 3.5}
-                    fill="#0b0908"
-                    stroke="#efe9df"
+                    fill="var(--n-ink)"
+                    stroke="var(--n-bone)"
                     strokeWidth="2"
                   />
                   <text
                     x={p.x}
                     y={chartH - 4}
                     textAnchor="middle"
-                    fill="#a69c8e"
+                    fill="var(--n-bone-muted)"
                     fontSize="10"
                     fontFamily="JetBrains Mono, monospace"
                   >

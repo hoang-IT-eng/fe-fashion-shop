@@ -187,6 +187,7 @@ export async function createCloudWorld(): Promise<CloudWorldApi> {
     uFar: { value: 34 },
     uDepth: { value: 0 },
     uCover: { value: 0 },
+    uLightMode: { value: document.documentElement.dataset.theme === 'light' ? 1 : 0 },
   }
 
   const quad = new PlaneGeometry(2, 2)
@@ -421,6 +422,8 @@ export async function createCloudWorld(): Promise<CloudWorldApi> {
     }
 
     U.uTime.value = clock
+    const targetLight = document.documentElement.dataset.theme === 'light' ? 1 : 0
+    U.uLightMode.value += (targetLight - U.uLightMode.value) * Math.min(1, dt * 6)
     const idle = clock - mouse.last
     mouse.amt += ((idle < 1.6 ? 1 : 0) - mouse.amt) * Math.min(1, dt * 3)
     tmp.set(mouse.x, mouse.y)

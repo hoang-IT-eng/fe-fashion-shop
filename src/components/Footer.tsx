@@ -42,7 +42,7 @@ function FooterCoda() {
     >
       <div
         aria-hidden="true"
-        className={`absolute inset-0 transition-opacity duration-1000 ${live ? 'opacity-0' : 'opacity-100'}`}
+        className={`hero-poster-wash absolute inset-0 transition-opacity duration-1000 ${live ? 'opacity-0' : 'opacity-100'}`}
       >
         <ResponsiveImage
           src="/images/enigma/hero-sky-desktop.jpg"
@@ -53,7 +53,7 @@ function FooterCoda() {
       </div>
       <CloudHost mode="footer" className="absolute inset-0" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-ink to-transparent" />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_50%_55%,rgba(11,9,8,0.55),rgba(11,9,8,0)_75%)]" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_50%_55%,rgb(var(--c-ink)/0.65),rgb(var(--c-ink)/0)_75%)]" />
       <div className="relative z-10 flex h-full flex-col items-center justify-center gap-6 px-6 text-center">
         <p className="font-mono text-[10px] uppercase tracking-[0.34em] text-ember-soft">End of reel N°01</p>
         <NocturneWordmark className="h-8 w-auto text-bone md:h-14" />

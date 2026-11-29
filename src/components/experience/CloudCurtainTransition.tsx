@@ -78,7 +78,7 @@ export function CloudCurtainTransition() {
         opacity: 0,
         visibility: 'hidden',
         backgroundImage:
-          'radial-gradient(ellipse at 50% 70%, rgba(200,134,74,0.28), rgba(11,9,8,0.96) 62%), url(/images/enigma/chiaroscuro-sky.jpg)',
+          'radial-gradient(ellipse at 50% 70%, rgb(var(--c-ember) / 0.22), rgb(var(--c-ink) / 0.96) 62%)',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
       }}

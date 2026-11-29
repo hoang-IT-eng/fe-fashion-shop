@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en" data-theme="light" class="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,7 +8,7 @@
       name="description"
       content="NOCTURNE — an after-dark archive of authenticated streetwear: live grail auctions with anti-snipe protection, Taste Codex mystery vaults and 1-of-1 Afterlife customs."
     />
-    <meta name="theme-color" content="#0b0908" />
+    <meta name="theme-color" content="#f6f2ea" />
     <link rel="icon" type="image/svg+xml" href="/nocturne-mark.svg" />
     <meta property="og:site_name" content="NOCTURNE" />
     <meta property="og:title" content="NOCTURNE — Night Archive" />
@@ -19,23 +19,34 @@
     <!-- Hero LCP painting: discovered before the JS bundle, art-directed like <HeroPoster> -->
     <link rel="preload" as="image" type="image/avif" media="(max-aspect-ratio: 4/5)" imagesrcset="/images/nocturne/hero-sky-mobile-540.avif 540w, /images/nocturne/hero-sky-mobile-810.avif 810w, /images/nocturne/hero-sky-mobile-1080.avif 1080w" imagesizes="100vw" fetchpriority="high" />
     <link rel="preload" as="image" type="image/avif" media="(min-aspect-ratio: 4.001/5)" imagesrcset="/images/nocturne/hero-sky-desktop-960.avif 960w, /images/nocturne/hero-sky-desktop-1440.avif 1440w, /images/nocturne/hero-sky-desktop-1920.avif 1920w" imagesizes="100vw" fetchpriority="high" />
-    <!-- First-visit boot veil: painted before the JS bundle; NocturneLoader takes over seamlessly. -->
+    <!-- Early theme & first-visit boot veil: runs before first paint to prevent theme flash. -->
     <script>
       try {
+        var t = localStorage.getItem('nocturne_theme') === 'dark' ? 'dark' : 'light'
+        var r = document.documentElement
+        r.dataset.theme = t
+        r.classList.toggle('dark', t === 'dark')
+        r.classList.toggle('light', t === 'light')
+        var m = document.querySelector('meta[name="theme-color"]')
+        if (m) m.content = t === 'light' ? '#f6f2ea' : '#0b0908'
         if (navigator.webdriver || sessionStorage.getItem('nocturne_loader_seen') === '1' ||
-            matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('no-boot')
+            matchMedia('(prefers-reduced-motion: reduce)').matches) r.classList.add('no-boot')
       } catch (e) { document.documentElement.classList.add('no-boot') }
     </script>
     <style>
       #boot{position:fixed;inset:0;z-index:119;background:rgba(11,9,8,.55);overflow:hidden;pointer-events:none}
       #boot .s{position:absolute;inset:0;background:radial-gradient(ellipse 70% 45% at 50% 82%,rgba(200,134,74,.32),rgba(200,134,74,0) 70%),radial-gradient(ellipse 90% 70% at 50% 40%,rgba(11,9,8,.2),rgba(11,9,8,.75) 80%)}
       #boot .w{position:absolute;left:50%;top:50%;height:28px;transform:translate(-50%,-80%)}
+      html[data-theme='light'] #boot{background:rgba(246,242,234,.92)}
+      html[data-theme='light'] #boot .s{background:radial-gradient(ellipse 70% 45% at 50% 82%,rgba(196,148,96,.28),rgba(196,148,96,0) 70%),radial-gradient(ellipse 90% 70% at 50% 40%,rgba(246,242,234,.72),rgba(246,242,234,.95) 80%)}
+      html[data-theme='light'] #boot .w{filter:invert(1)}
       @media (min-width:768px){#boot .w{height:40px}}
       .no-boot #boot{display:none}
       /* Pre-rendered hero painting (home only): painted before the JS bundle and adopted by <DescentHero> */
       #lcp-hero{position:absolute;left:0;right:0;top:65px;height:100svh;overflow:hidden;pointer-events:none}
       @media (min-width:768px){#lcp-hero{top:81px}}
       #lcp-hero img{width:100%;height:100%;object-fit:cover}
+      html[data-theme='light'] #lcp-hero img{filter:invert(.88) sepia(.22) saturate(.75) brightness(1.06) contrast(.86);opacity:.42}
     </style>
   </head>
   <body class="bg-ink text-bone antialiased selection:bg-bone selection:text-ink">

@@ -7,21 +7,37 @@ export default {
   theme: {
     extend: {
       colors: {
-        // NOCTURNE art tokens ("Nocturne Fresco"): warm ink, bone, umber, one ember accent.
-        ink: { DEFAULT: '#0b0908', raised: '#15110e', deep: '#070605' },
-        bone: { DEFAULT: '#efe9df', dim: '#d8cfc1', muted: '#a69c8e' },
-        umber: { DEFAULT: '#3a2216', line: '#2a211b', glow: '#5a3320' },
-        ember: { DEFAULT: '#c8864a', soft: '#e0a874', deep: '#a86c38' },
-        verdigris: '#4f5b45',
-        // Legacy names kept so older call sites resolve to the new palette.
-        obsidian: '#0b0908',
-        charcoal: '#15110e',
-        slate: '#2a211b',
-        pewter: '#a69c8e',
-        gold: '#c8864a',
-        'gold-dim': '#a86c38',
-        crimson: '#b54444',
-        sage: '#5e8c6a',
+        // NOCTURNE art tokens: warm ink, bone, umber, ember — driven by CSS vars for Dark & Light themes.
+        ink: {
+          DEFAULT: 'rgb(var(--c-ink) / <alpha-value>)',
+          raised: 'rgb(var(--c-ink-raised) / <alpha-value>)',
+          deep: 'rgb(var(--c-ink-deep) / <alpha-value>)',
+        },
+        bone: {
+          DEFAULT: 'rgb(var(--c-bone) / <alpha-value>)',
+          dim: 'rgb(var(--c-bone-dim) / <alpha-value>)',
+          muted: 'rgb(var(--c-bone-muted) / <alpha-value>)',
+        },
+        umber: {
+          DEFAULT: 'rgb(var(--c-umber) / <alpha-value>)',
+          line: 'rgb(var(--c-umber-line) / <alpha-value>)',
+          glow: 'rgb(var(--c-umber-glow) / <alpha-value>)',
+        },
+        ember: {
+          DEFAULT: 'rgb(var(--c-ember) / <alpha-value>)',
+          soft: 'rgb(var(--c-ember-soft) / <alpha-value>)',
+          deep: 'rgb(var(--c-ember-deep) / <alpha-value>)',
+        },
+        verdigris: 'rgb(var(--c-verdigris) / <alpha-value>)',
+        // Legacy names kept so older call sites resolve to the active theme palette.
+        obsidian: 'rgb(var(--c-ink) / <alpha-value>)',
+        charcoal: 'rgb(var(--c-ink-raised) / <alpha-value>)',
+        slate: 'rgb(var(--c-umber-line) / <alpha-value>)',
+        pewter: 'rgb(var(--c-bone-muted) / <alpha-value>)',
+        gold: 'rgb(var(--c-ember) / <alpha-value>)',
+        'gold-dim': 'rgb(var(--c-ember-deep) / <alpha-value>)',
+        crimson: 'rgb(var(--c-crimson) / <alpha-value>)',
+        sage: 'rgb(var(--c-sage) / <alpha-value>)',
       },
       fontFamily: {
         sans: ['"Manrope Variable"', 'Manrope', 'system-ui', 'sans-serif'],
