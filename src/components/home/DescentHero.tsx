@@ -347,7 +347,7 @@ export function DescentHero({ products, introReady, onScrollPast }: DescentHeroP
           <div
             ref={posterRef}
             aria-hidden="true"
-            className={`absolute inset-0 origin-center transition-opacity duration-1000 ${worldLive ? 'opacity-0' : 'opacity-100'}`}
+            className={`hero-poster-wash absolute inset-0 origin-center transition-opacity duration-1000 ${worldLive ? 'opacity-0' : 'opacity-100'}`}
           >
             {!adopted && <HeroPoster className="h-full w-full object-cover" />}
           </div>

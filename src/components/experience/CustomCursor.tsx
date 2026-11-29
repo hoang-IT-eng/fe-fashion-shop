@@ -43,10 +43,12 @@ export function CustomCursor() {
     let rafId = 0
 
     const applyRing = () => {
+      const isLight = document.documentElement.dataset.theme === 'light'
       const scale = (labelText ? 2.15 : hovering ? 1.7 : 1) * (pressed ? 0.88 : 1)
       ring.style.transform = `translate3d(${ringPos.x}px, ${ringPos.y}px, 0) translate(-50%, -50%) scale(${scale})`
-      ring.style.backgroundColor = labelText ? 'rgba(239, 233, 223, 0.96)' : 'transparent'
-      ring.style.mixBlendMode = labelText ? 'normal' : 'difference'
+      ring.style.backgroundColor = labelText ? 'var(--n-bone)' : 'transparent'
+      ring.style.mixBlendMode = labelText || isLight ? 'normal' : 'difference'
+      dot.style.mixBlendMode = isLight ? 'normal' : 'difference'
       if (label) {
         label.style.opacity = labelText ? '1' : '0'
         if (labelText && label.textContent !== labelText) label.textContent = labelText

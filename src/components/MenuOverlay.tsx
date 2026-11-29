@@ -116,14 +116,14 @@ export function MenuOverlay({ open, onClose, items, isAuthenticated, isAdmin, re
           aria-hidden="true"
           className={`absolute inset-0 transition-opacity duration-500 ${shown ? 'opacity-100' : 'opacity-0'}`}
         >
-          <HeroPoster className="h-full w-full object-cover opacity-40" />
+          <HeroPoster className="hero-poster-wash h-full w-full object-cover opacity-40" />
           <div className="absolute inset-0 bg-ink/85" />
         </div>
       )}
       {live && (
         <div
           aria-hidden="true"
-          className={`absolute inset-0 bg-[radial-gradient(ellipse_at_30%_50%,rgba(11,9,8,0.55),rgba(11,9,8,0.1)_70%)] transition-opacity duration-500 ${shown ? 'opacity-100' : 'opacity-0'}`}
+          className={`absolute inset-0 bg-[radial-gradient(ellipse_at_30%_50%,rgb(var(--c-ink)/0.6),rgb(var(--c-ink)/0.12)_70%)] transition-opacity duration-500 ${shown ? 'opacity-100' : 'opacity-0'}`}
         />
       )}
 

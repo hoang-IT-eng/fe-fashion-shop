@@ -11,6 +11,8 @@ import {
   LayoutDashboard,
   LogOut,
   Package,
+  Sun,
+  Moon,
 } from 'lucide-react'
 import { NocturneMark } from './brand/NocturneMark'
 import { MenuOverlay } from './MenuOverlay'
@@ -18,6 +20,7 @@ import { useAuthStore } from '../store/useAuthStore'
 import { useCartStore } from '../store/useCartStore'
 import { useWishlistStore } from '../store/useWishlistStore'
 import { useSoundStore } from '../store/useSoundStore'
+import { useThemeStore } from '../store/useThemeStore'
 
 const NAV_ITEMS = [
   { label: 'Drops', path: '/products', note: 'The full archive' },
@@ -35,6 +38,7 @@ export default function Header() {
   const openDrawer = useCartStore(s => s.openDrawer)
   const wishlistCount = useWishlistStore(s => s.ids.length)
   const { soundEnabled, toggleSound } = useSoundStore()
+  const { theme, toggleTheme } = useThemeStore()
 
   const [mobileOpen, setMobileOpen] = useState(false)
   const [userMenuOpen, setUserMenuOpen] = useState(false)
@@ -93,6 +97,19 @@ export default function Header() {
 
         {/* Right Controls */}
         <div className="flex items-center gap-2 sm:gap-3">
+          {/* Light / Dark Atelier Theme Toggle */}
+          <button
+            id="header-theme-toggle"
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+            title={theme === 'light' ? 'Switch to Nocturne Dark Mode' : 'Switch to Atelier Light Mode'}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-bone/15 text-bone-muted hover:text-bone hover:border-bone/40 font-sans text-[10px] font-medium uppercase tracking-[0.14em] transition"
+          >
+            {theme === 'light' ? <Sun className="w-3.5 h-3.5 text-ember" /> : <Moon className="w-3.5 h-3.5" />}
+            <span className="hidden sm:inline">{theme === 'light' ? 'Light' : 'Dark'}</span>
+          </button>
+
           {/* Diegetic Web Audio Synthesizer Toggle */}
           <button
             id="header-sound-toggle"
@@ -207,7 +224,7 @@ export default function Header() {
                       setUserMenuOpen(false)
                       navigate('/')
                     }}
-                    className="w-full text-left flex items-center gap-2.5 px-4 py-2.5 font-sans text-[13px] text-red-300 hover:bg-umber-line"
+                    className="w-full text-left flex items-center gap-2.5 px-4 py-2.5 font-sans text-[13px] text-crimson hover:bg-umber-line"
                   >
                     <LogOut className="w-3.5 h-3.5" />
                     Sign Out
